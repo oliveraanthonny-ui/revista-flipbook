@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- REEMPLAZAR: título de la pestaña del navegador -->
+  <title>MARGEN — Revista de Ensayo Universitario</title>
+
+  <!-- Tipografías (Google Fonts): Fraunces (títulos) · Archivo (etiquetas) · Lora (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CABECERA DE LA APLICACIÓN (fuera del libro)
+       ============================================================ -->
+  <header class="app-header">
+    <div class="app-header__brand">
+      <span class="label">REVISTA DIGITAL</span>
+      <!-- REEMPLAZAR: nombre corto de la revista en la cabecera -->
+      <span class="app-header__name">MARGEN</span>
+    </div>
+    <div class="app-header__meta label">
+      <!-- REEMPLAZAR: edición y periodo en la cabecera -->
+      EDICIÓN N° 03 · 2026-I
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ESCENARIO DEL FLIPBOOK
+       ============================================================ -->
+  <main class="stage">
+
+    <!-- Contenedor que StPageFlip transforma en libro -->
+    <div id="flipbook" class="flipbook">
+
+      <!-- ──────────────────────────────────────────────
+           PÁGINA 01 · PORTADA  (data-density="hard" = tapa rígida)
+           ────────────────────────────────────────────── -->
+      <div class="page page--cover" data-density="hard">
+        <div class="page__inner cover">
+          <div class="cover__top">
+            <div class="meta-row">
+              <span class="label">REVISTA DE ENSAYO UNIVERSITARIO</span>
+              <span class="label">PÁG. 01-A</span>
+            </div>
+            <hr class="rule" />
+          </div>
+
+          <!-- REEMPLAZAR: título principal de la revista -->
+          <h1 class="cover__title">MAR<br />GEN</h1>
+
+          <!-- Ícono lineal de portada: círculo mínimo -->
+          <svg class="icon icon--cover" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="18" />
+            <line x1="6" y1="24" x2="42" y2="24" />
+          </svg>
+
+          <!-- ESPACIO RESERVADO PARA IMAGEN DE PORTADA (opcional)
+               REEMPLAZAR: descomentar y colocar la ruta de la imagen
+          <figure class="cover__image">
+            <img src="img/portada.jpg" alt="Imagen de portada" />
+          </figure>
+          -->
+
+          <!-- Bloque de metadatos tipo formulario -->
+          <div class="cover__form">
+            <hr class="rule" />
+            <div class="form-row">
+              <span class="label">EDICIÓN N°:</span>
+              <!-- REEMPLAZAR: número de edición -->
+              <span class="form-row__value">03</span>
+            </div>
+            <hr class="rule rule--thin" />
+            <div class="form-row">
+              <span class="label">CURSO:</span>
+              <!-- REEMPLAZAR: nombre del curso -->
+              <span class="form-row__value">Redacción y Argumentación</span>
+            </div>
+            <hr class="rule rule--thin" />
+            <div class="form-row">
+              <span class="label">FECHA DE PUBLICACIÓN:</span>
+              <!-- REEMPLAZAR: fecha de publicación -->
+              <span class="form-row__value">Julio de 2026</span>
+            </div>
+            <hr class="rule" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────────────────────
+           PÁGINA 02 · ÍNDICE
+           ────────────────────────────────────────────── -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">ÍNDICE</span>
+            <span class="label page-code">PÁG. 02-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="10" width="28" height="28" />
+            <line x1="10" y1="24" x2="38" y2="24" />
+          </svg>
+
+          <h2 class="section-title">Contenido de esta edición</h2>
+
+          <!-- Lista de ensayos con líneas de regla.
+               data-goto = índice de página del libro (base 0).
+               REEMPLAZAR: títulos, autores y páginas según el contenido final -->
+          <ol class="toc">
+            <li class="toc__item" data-goto="2">
+              <!-- REEMPLAZAR: nombre de la autora del ensayo principal -->
+              <span class="toc__title">La memoria en tiempos de inteligencia artificial <em class="toc__author">— [Nombre de la estudiante]</em></span>
+              <span class="toc__dots"></span>
+              <span class="label toc__page">03-A</span>
+            </li>
+            <li class="toc__item" data-goto="16">
+              <span class="toc__title">Ciudad y silencio <em class="toc__author">— Bruno Salazar</em></span>
+              <span class="toc__dots"></span>
+              <span class="label toc__page">17-A</span>
+            </li>
+            <li class="toc__item" data-goto="18">
+              <span class="toc__title">El oficio de mirar <em class="toc__author">— Carla Mendoza</em></span>
+              <span class="toc__dots"></span>
+              <span class="label toc__page">19-A</span>
+            </li>
+            <li class="toc__item" data-goto="20">
+              <span class="toc__title">Notas sobre lo cotidiano <em class="toc__author">— Diego Paredes</em></span>
+              <span class="toc__dots"></span>
+              <span class="label toc__page">21-A</span>
+            </li>
+            <li class="toc__item" data-goto="22">
+              <span class="toc__title">Cartografías del cuerpo <em class="toc__author">— Elena Rojas</em></span>
+              <span class="toc__dots"></span>
+              <span class="label toc__page">23-A</span>
+            </li>
+          </ol>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <span class="label">MARGEN · EDICIÓN N° 03</span>
+          </footer>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════
+           ENSAYO PRINCIPAL (14 páginas · PÁG. 03 A 16)
+           "La memoria en tiempos de inteligencia artificial"
+           Texto tomado de Correccion.docx
+           ══════════════════════════════════════════════ -->
+
+      <!-- PÁGINA 03 · Portadilla del ensayo: título + resumen -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <!-- REEMPLAZAR: nombre de la autora del ensayo -->
+            <span class="label accent--teal">[NOMBRE DE LA ESTUDIANTE]</span>
+            <span class="label page-code">PÁG. 03-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon accent--teal" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="16" />
+            <circle cx="24" cy="24" r="8" />
+          </svg>
+
+          <h2 class="essay-title essay-title--long">La memoria en tiempos de inteligencia artificial</h2>
+          <p class="essay-subtitle">¿Para qué memorizar si todo está en ChatGPT?</p>
+
+          <div class="form-row form-row--compact">
+            <span class="label">SECCIÓN:</span>
+            <span class="form-row__value">Ensayo · Educación y tecnología</span>
+          </div>
+          <hr class="rule rule--thin" />
+
+          <div class="abstract">
+            <h3 class="essay-section accent--rust">— Resumen</h3>
+            <p>El presente ensayo reflexiona sobre el papel de la memoria en una época marcada por el uso creciente de la inteligencia artificial, a partir de la pregunta: ¿para qué memorizar si herramientas como ChatGPT permiten acceder a la información de forma inmediata? Mediante el análisis de investigaciones sobre memoria, aprendizaje e inteligencia artificial, se argumenta que el acceso rápido a la información no sustituye los procesos cognitivos implicados en comprender, relacionar y aplicar el conocimiento. Se concluye que la inteligencia artificial constituye un valioso recurso educativo cuando complementa el aprendizaje, mientras que la memoria continúa siendo indispensable para el desarrollo de la autonomía intelectual y el pensamiento crítico.</p>
+            <p class="keywords"><span class="label">PALABRAS CLAVE:</span> memoria, inteligencia artificial, aprendizaje, educación.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 04 · Introducción (1/3) + FIG. 01 -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">LA MEMORIA EN TIEMPOS DE IA</span>
+            <span class="label page-code">PÁG. 04-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <h3 class="essay-section accent--rust">— Introducción</h3>
+            <p>Este ensayo nació a partir de una conversación aparentemente cotidiana, pero que despertó en mí una pregunta que no había considerado con profundidad. Mientras hablaba con otra persona sobre el uso de la inteligencia artificial para estudiar, comentó de manera espontánea: «¿Para qué debo memorizar si ya lo tengo ahí, en ChatGPT?». En ese momento la frase pareció tener sentido. Después de todo, vivimos en una época en la que basta escribir una pregunta para obtener una respuesta casi inmediata. Pero, cuanto más pensaba en esa afirmación, más dudas surgían. ¿Realmente la memoria ha dejado de ser importante? ¿Es suficiente con tener acceso a la información o aprender implica algo más que encontrar respuestas rápidas?</p>
+          </div>
+
+          <!-- Ilustración editorial: la pregunta inicial -->
+          <figure class="figure">
+            <svg class="ill" viewBox="0 0 400 185" aria-hidden="true">
+              <line x1="0" y1="162" x2="400" y2="162" class="ln-ink ln--thin" />
+              <line x1="0" y1="170" x2="400" y2="170" class="ln-ink ln--thin" />
+              <!-- burbuja de la pregunta humana -->
+              <rect x="28" y="22" width="148" height="92" rx="16" class="ln-rust" />
+              <path d="M66 114 L54 142 L96 114" class="ln-rust" />
+              <text x="102" y="94" text-anchor="middle" class="ill-serif f-rust" font-size="58">?</text>
+              <!-- burbuja de la respuesta de la máquina -->
+              <rect x="226" y="48" width="146" height="72" rx="4" class="ln-teal" />
+              <circle cx="272" cy="84" r="5.5" class="f-teal" />
+              <circle cx="299" cy="84" r="5.5" class="f-teal" />
+              <circle cx="326" cy="84" r="5.5" class="f-teal" />
+              <path d="M334 120 L350 144 L306 120" class="ln-teal" />
+              <!-- destello entre ambas -->
+              <path d="M201 14 v18 M192 23 h18" class="ln-olive" />
+              <circle cx="201" cy="130" r="3" class="f-olive" />
+            </svg>
+            <figcaption class="label">FIG. 01 — LA PREGUNTA QUE ORIGINÓ ESTE ENSAYO</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- PÁGINA 05 · Introducción (2/3) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">INTRODUCCIÓN · CONT.</span>
+            <span class="label page-code">PÁG. 05-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Estas preguntas me llevaron a reflexionar sobre este fenómeno que cada vez es más evidente en los espacios educativos. La inteligencia artificial generativa ha cambiado la forma en que estudiantes y docentes interactúan con el conocimiento. Hoy es posible obtener explicaciones, resolver ejercicios, elaborar resúmenes e incluso redactar textos completos en cuestión de segundos, que antes seguramente ni soñábamos en poder escribir o hacer. Frente a este escenario, resulta comprensible que muchas personas consideren innecesario memorizar información, especialmente cuando el acceso al conocimiento parece estar al alcance de un clic. Esta idea también invita a preguntarse si estamos confundiendo el acceso a la información con lo que es un verdadero aprendizaje.</p>
+            <p>Durante años, la memorización ha sido criticada por asociarse con metodologías centradas en la repetición mecánica de contenidos. No obstante, la psicología cognitiva ha demostrado que la memoria cumple funciones mucho más complejas que almacenar datos. Recordar conocimientos previos permite comprender nuevas ideas, establecer relaciones entre conceptos, resolver problemas y desarrollar un pensamiento crítico. En otras palabras, la memoria conserva información y, al mismo tiempo, proporciona el punto de partida desde el cual interpretamos nuevas experiencias y damos sentido a lo que aprendemos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 06 · Introducción (3/3) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">INTRODUCCIÓN · CONT.</span>
+            <span class="label page-code">PÁG. 06-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Al mismo tiempo, diversos estudios recientes muestran que la inteligencia artificial representa tanto una oportunidad gigantesca como un desafío fuerte para la educación. Herramientas como ChatGPT pueden favorecer el aprendizaje cuando se utilizan para ampliar la comprensión, estimular la reflexión o apoyar la resolución de problemas. Aunque también, existe el riesgo de que los estudiantes deleguen en estas tecnologías procesos cognitivos que son esenciales para aprender, como recordar, analizar o elaborar ideas propias. Por ello, el debate merece ampliarse. Más que discutir las ventajas o desventajas de la inteligencia artificial, conviene preguntarnos de qué manera está modificando nuestra forma de aprender.</p>
+            <p>A partir de estas reflexiones, el presente ensayo analiza si la memoria continúa siendo una necesidad educativa en la era de la inteligencia artificial. Se sostiene la tesis de que, aunque estas herramientas han revolucionado el acceso a la información, no pueden sustituir el papel de la memoria en la comprensión, el pensamiento crítico, la resolución de problemas y el aprendizaje significativo. Para defender esta postura, primero se examinará el papel de la memoria desde la psicología cognitiva; posteriormente, se analizarán las oportunidades y los riesgos que plantea la inteligencia artificial en los procesos educativos; finalmente, se argumentará que el verdadero desafío de la educación actual pasa por formar estudiantes que sepan aprovechar la inteligencia artificial sin renunciar al valor de la memoria, utilizándolas de manera crítica, consciente y responsable.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 07 · Desarrollo (1/7) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">LA MEMORIA EN TIEMPOS DE IA</span>
+            <span class="label page-code">PÁG. 07-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <h3 class="essay-section accent--rust">— Desarrollo</h3>
+            <p>Más allá de responder esa pregunta, esa conversación me hizo cuestionar la forma en que estamos entendiendo el aprendizaje. Sí, cada vez resulta más sencillo obtener una respuesta gracias a herramientas como ChatGPT, entre otras, entonces ¿qué lugar ocupa entonces la memoria? Durante varios días pensé que quizás memorizar era una práctica que la educación debía dejar atrás, porque equivocadamente la asociaba a ese proceso vivido en toda mi etapa escolar, y seguramente la de todos y un poco más allá de mi generación y la anterior, esa experiencia llamada educación tradicional. Después de todo, vivimos en una época caracterizada por una cantidad de información difícil de imaginar hace apenas unas décadas. Nunca había sido tan fácil acceder a un concepto, una teoría o un dato, ahora simplemente basta con escribir unas cuantas palabras para recibir una explicación inmediata. Pero, a medida que iba pensando en esa idea, empecé a notar una contradicción que al principio había pasado por alto: disponer de una respuesta no garantiza que realmente la hayamos comprendido.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 08 · Desarrollo (2/7) + cita destacada -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 08-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Fue precisamente esa inquietud la que me llevó a revisar investigaciones sobre memoria, aprendizaje e inteligencia artificial. Lo que encontré cambió mi manera de entender el problema. Este ensayo no gira en torno a decidir si debemos memorizar o utilizar inteligencia artificial, como si ambas opciones no fueran para nada compatibles. En realidad, la pregunta parece ser otra: ¿qué ocurre con nuestra forma de aprender cuando delegamos en una herramienta aquello que antes realizábamos mediante nuestros propios recursos cognitivos?</p>
+          </div>
+
+          <blockquote class="pullquote">«Disponer de una respuesta no garantiza que realmente la hayamos comprendido.»</blockquote>
+
+          <div class="essay-body">
+            <p>La literatura científica muestra que la memoria cumple un papel mucho más amplio que almacenar información. Bernal (2005) explica que el aprendizaje y la memoria constituyen fenómenos estrechamente relacionados, ya que toda experiencia que deja una huella duradera depende de la posibilidad de conservarla y recuperarla posteriormente. Dicho de otra manera, aprender implica incorporar la información a nuestros propios conocimientos, de modo que podamos recuperarla y aplicarla cuando las circunstancias lo requieran.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 09 · Desarrollo (3/7) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 09-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Esta idea me hizo pensar que, si cada respuesta permanece únicamente en la pantalla y nunca llega a incorporarse a nuestra propia memoria, quizá no estemos aprendiendo tanto como creemos.</p>
+            <p>Esto cobra aún más sentido si se observa la manera en que utilizamos la inteligencia artificial. Muchas veces acudimos a ella buscando lo más rápido. Queremos resolver una duda, terminar una tarea o comprender un tema en el menor tiempo posible. Y eso no es malo, de hecho, investigaciones recientes reconocen que estas herramientas pueden enriquecer el aprendizaje al ofrecer apoyo inmediato y facilitar el acceso a la información (Abbas et al., 2024; Pattier, 2024). Yo misma he experimentado esa ventaja en muchísimas ocasiones. Al mismo tiempo, comenzó a inquietarme una posibilidad, que esa comodidad nos llevara, casi sin advertirlo, a delegar una parte del esfuerzo intelectual que siempre ha acompañado al aprendizaje.</p>
+            <p>La respuesta no es tan simple como afirmar que la inteligencia artificial debilita la memoria o, por el contrario, que la fortalece. Lo verdaderamente interesante es comprender cómo interactúan ambas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 10 · Desarrollo (4/7) + FIG. 02 -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 10-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Llanga Vargas et al. (2019) sostienen que la memoria interviene en actividades como comprender, relacionar ideas, resolver problemas y recuperar conocimientos previamente adquiridos. Si esto es así, entonces la información obtenida mediante inteligencia artificial solo adquiere valor educativo cuando logra integrarse con aquello que ya sabemos. De poco sirve obtener una respuesta correcta si somos incapaces de interpretarla, cuestionarla o utilizarla en una situación distinta. Tal vez la dificultad siempre estuvo en la forma en que entendimos la memoria. Durante mucho tiempo la asociamos con repetir datos de manera mecánica, cuando recordar también supone comprender, relacionar y dar significado a lo aprendido.</p>
+          </div>
+
+          <!-- Ilustración editorial: memoria y máquina -->
+          <figure class="figure">
+            <svg class="ill" viewBox="0 0 400 200" aria-hidden="true">
+              <!-- memoria: espiral de arcos -->
+              <circle cx="100" cy="92" r="56" class="ln-ink" />
+              <path d="M100 92 m -38 0 a 38 38 0 1 1 38 38" class="ln-rust" />
+              <path d="M100 92 m -21 0 a 21 21 0 1 1 21 21" class="ln-rust" />
+              <circle cx="100" cy="92" r="4" class="f-rust" />
+              <!-- conexión -->
+              <line x1="162" y1="92" x2="236" y2="92" class="ln-ink ln--dash" />
+              <!-- máquina: chip con nodos -->
+              <rect x="240" y="52" width="80" height="80" rx="6" class="ln-teal" />
+              <line x1="252" y1="42" x2="252" y2="52" class="ln-teal" />
+              <line x1="280" y1="42" x2="280" y2="52" class="ln-teal" />
+              <line x1="308" y1="42" x2="308" y2="52" class="ln-teal" />
+              <line x1="252" y1="132" x2="252" y2="142" class="ln-teal" />
+              <line x1="280" y1="132" x2="280" y2="142" class="ln-teal" />
+              <line x1="308" y1="132" x2="308" y2="142" class="ln-teal" />
+              <circle cx="262" cy="74" r="3.5" class="f-teal" />
+              <circle cx="298" cy="74" r="3.5" class="f-teal" />
+              <circle cx="280" cy="92" r="3.5" class="f-teal" />
+              <circle cx="262" cy="110" r="3.5" class="f-teal" />
+              <circle cx="298" cy="110" r="3.5" class="f-teal" />
+              <line x1="262" y1="74" x2="280" y2="92" class="ln-teal ln--thin" />
+              <line x1="298" y1="74" x2="280" y2="92" class="ln-teal ln--thin" />
+              <line x1="262" y1="110" x2="280" y2="92" class="ln-teal ln--thin" />
+              <line x1="298" y1="110" x2="280" y2="92" class="ln-teal ln--thin" />
+              <!-- base con marcas -->
+              <line x1="20" y1="172" x2="380" y2="172" class="ln-ink ln--thin" />
+              <line x1="100" y1="168" x2="100" y2="176" class="ln-ink" />
+              <line x1="280" y1="168" x2="280" y2="176" class="ln-ink" />
+              <text x="100" y="192" text-anchor="middle" class="ill-label">MEMORIA</text>
+              <text x="280" y="192" text-anchor="middle" class="ill-label">MÁQUINA</text>
+            </svg>
+            <figcaption class="label">FIG. 02 — DOS FORMAS DE GUARDAR, UNA SOLA FORMA DE APRENDER</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- PÁGINA 11 · Desarrollo (5/7) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 11-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Mientras avanzaba en la lectura de estas investigaciones, me di cuenta de que, sin querer queriendo, había caído en una idea bastante común, pensar que recordar información y comprenderla eran dos acciones independientes. Tal vez esa forma de verlo surgió porque durante estos años de carrera muchas veces me enseñaron y escuché que la educación debía dejar de centrarse en la memoria para dar prioridad al pensamiento crítico, la creatividad o la resolución de problemas. La intención no es mala, de hecho, ese planteamiento es comprensible; nadie quisiera volver a una enseñanza basada únicamente en repetir y repetir contenidos. Sin embargo, cuanto más profundizaba en el tema, más evidente se hacía que esa oposición era, en realidad, un falso dilema.</p>
+            <p>Basta pensar en cualquier situación de aprendizaje. Cuando un estudiante interpreta un texto, resuelve un ejercicio o participa en la clase, no parte de cero. Cada decisión que toma está influida por aquello que él ya sabe. Tirapu-Ustarroz, Muñoz-Céspedes y Pelegrín-Valero (2005) explican que la memoria actúa de manera coordinada con las funciones ejecutivas, responsables del razonamiento, la planificación y la toma de decisiones. Esto significa que habilidades tan valoradas como el pensamiento crítico necesitan una base de conocimientos previamente adquiridos, ya que es a partir de ellos que pueden ponerse en práctica.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 12 · Desarrollo (6/7) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 12-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Al saber esto, aquella frase que dio origen a este ensayo empezó a adquirir otro significado: «¿Para qué memorizar si ya lo tengo en ChatGPT?». Hoy pienso que la respuesta no consiste en elegir entre una cosa u otra. ChatGPT puede ofrecer información con una rapidez sorprendente, pero sigue siendo cada uno de nosotros quien debe interpretarla, relacionarla con lo que ya conoce y decidir si realmente responde a su necesidad. La tecnología facilita el acceso al conocimiento disponible, pero aprender continúa siendo una experiencia totalmente personal.</p>
+            <p>Precisamente por eso, las investigaciones recientes describen a la inteligencia artificial como una herramienta educativa cuyo impacto varía según la forma en que cada estudiante la incorpore a su aprendizaje. Abbas et al. (2024) encontraron que la inteligencia artificial generativa puede favorecer el desempeño académico cuando complementa el trabajo del estudiante, mientras que Pattier (2024) señala que su valor educativo aumenta cuando forma parte de una estrategia pedagógica y va mucho más allá de proporcionar respuestas inmediatas. Al leer estos resultados comprendí que la discusión se centra menos en la herramienta que en las decisiones que tomamos al utilizarla y en el lugar que le damos dentro de nuestros hábitos de estudio.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 13 · Desarrollo (7/7) + cita destacada -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">DESARROLLO · CONT.</span>
+            <span class="label page-code">PÁG. 13-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>No obstante, también existen motivos para mirar este fenómeno con cautela. Barcaui (2025) observó que los estudiantes que recurrían constantemente a ChatGPT durante actividades de escritura retenían menos información que aquellos que realizaban un mayor esfuerzo intelectual. De forma similar, Jose et al. (2025) describen esta situación como una paradoja cognitiva: la inteligencia artificial puede ampliar nuestras posibilidades de aprender, pero también reducirlas cuando reemplaza actividades que favorecen la comprensión y el recuerdo. Más que rechazar la tecnología, estos hallazgos nos animan a reflexionar sobre el lugar que queremos otorgarle dentro de nuestro aprendizaje.</p>
+            <p>Al terminar de leer estos estudios volví, inevitablemente, a mi propia experiencia. En muchas ocasiones ChatGPT o cualquier otra IA me ha ayudado a comprender temas que inicialmente parecían difíciles y sería hipócrita negar ese aporte. Con el paso de la investigación fui distinguiendo dos formas muy diferentes de utilizar estas herramientas. Una consiste en recurrir a ellas para aclarar dudas o ampliar la comprensión; la otra aparece cuando terminan ocupando el lugar de nuestro propio razonamiento. Ahí, a mi juicio, se encuentra uno de los mayores desafíos de la educación actual: aprender a convivir con la inteligencia artificial sin renunciar a la autonomía intelectual que nos permite cuestionar, comprender y elaborar nuestras propias ideas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 14 · Conclusión (1/2) -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">LA MEMORIA EN TIEMPOS DE IA</span>
+            <span class="label page-code">PÁG. 14-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <h3 class="essay-section accent--rust">— Conclusión</h3>
+            <p>Cuando comencé a escribir este ensayo, mi intención era responder una pregunta que surgió de una conversación aparentemente sencilla: «¿Para qué memorizar si ya lo tengo en ChatGPT?». En ese momento pensé que la respuesta podía encontrarse comparando las ventajas de la memoria con las de la inteligencia artificial. A medida que revisaba las investigaciones y las contrastaba con mi propia experiencia, comprendí que el planteamiento inicial era mucho más complejo de lo que imaginaba.</p>
+            <p>Durante mucho tiempo entendí la memoria como la capacidad de recordar información, una idea que probablemente nació de mi paso por una educación donde memorizar, en muchos casos, significaba repetir contenidos para un examen. Hoy veo que esa asociación resulta insuficiente. La memoria participa cada vez que comprendemos un texto, relacionamos conceptos, resolvemos un problema o intentamos explicar una idea con nuestras propias palabras. En otras palabras, forma parte de casi todo aquello que entendemos por aprender.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 15 · Conclusión (2/2) + cita destacada -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">CONCLUSIÓN · CONT.</span>
+            <span class="label page-code">PÁG. 15-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Al mismo tiempo, este recorrido también cambió mi forma de mirar la inteligencia artificial. Sería difícil negar las oportunidades que ofrece para acceder al conocimiento, aclarar dudas o acompañar el estudio. Yo misma he recurrido a estas herramientas y reconozco el valor que pueden tener cuando se utilizan con un propósito claro. Después de recorrer la literatura científica, mi mirada sobre este tema cambió considerablemente. Comprendí que ninguna tecnología puede asumir la responsabilidad de aprender por nosotros. Ese sigue siendo un acto esencialmente humano, ya que implica interpretar, cuestionar, seleccionar y dar sentido a la información.</p>
+            <p>Quizá la pregunta que dio origen a este ensayo necesitaba reformularse. Ya no me pregunto si vale la pena memorizar en tiempos de inteligencia artificial. Ahora me pregunto qué tipo de estudiantes y qué tipo de educación queremos construir en una época donde acceder a la información nunca había sido tan sencillo. Si la respuesta consiste únicamente en encontrar datos cada vez más rápido, probablemente la memoria parezca innecesaria. Pero si aspiramos a formar personas capaces de comprender, argumentar, tomar decisiones y actuar con criterio propio, entonces la memoria sigue ocupando un lugar irremplazable.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 16 · Cierre + Referencias -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">LA MEMORIA EN TIEMPOS DE IA</span>
+            <span class="label page-code">PÁG. 16-A</span>
+          </header>
+          <hr class="rule" />
+
+          <div class="essay-body">
+            <p>Después de todo, la inteligencia artificial puede ofrecer respuestas en cuestión de segundos. Comprenderlas, cuestionarlas y convertirlas en conocimiento continúa siendo una responsabilidad que pertenece a cada uno de nosotros. Tal vez ese sea el verdadero desafío educativo de nuestro tiempo: aprender a convivir con una tecnología cada vez más inteligente, sin dejar de cultivar aquello que nos hace humanos.</p>
+          </div>
+
+          <div class="biblio">
+            <h3 class="essay-section accent--rust">— Referencias</h3>
+            <p>Abbas, M., Jam, F. A., &amp; Khan, T. I. (2024). Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students. <em>International Journal of Educational Technology in Higher Education, 21</em>(1).</p>
+            <p>Barcaui, A. (2025). ChatGPT as a cognitive crutch: Evidence from a randomized controlled trial on knowledge retention. <em>Social Sciences &amp; Humanities Open</em>.</p>
+            <p>Bernal, I. M. (2005). Psicobiología del aprendizaje y la memoria. <em>CIC. Cuadernos de Información y Comunicación, 10</em>, 221–233.</p>
+            <p>Jose, B., Cherian, J., Verghis, A. M., Varghise, S. M., S, M., &amp; Joseph, S. (2025). The cognitive paradox of AI in education: Between enhancement and erosion. <em>Frontiers in Psychology, 16</em>, Article 1550621.</p>
+            <p>Llanga Vargas, E. F., Logacho, G., &amp; Molina, L. (2019). La memoria y su importancia en los procesos cognitivos en el estudiante. <em>Atlante. Cuadernos de Educación y Desarrollo</em>.</p>
+            <p>Pattier, D. (2024). ChatGPT y educación: Una revisión sistemática. <em>Revista Entropía Educativa, 2</em>(3), 80–102.</p>
+            <p>Tirapu-Ustarroz, J., Muñoz-Céspedes, J. M., &amp; Pelegrín-Valero, C. (2005). Memoria y funciones ejecutivas. <em>Revista de Neurología, 41</em>(8), 475–484.</p>
+          </div>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <div class="meta-row">
+              <!-- REEMPLAZAR: nombre de la autora -->
+              <span class="label">AUTORA: [NOMBRE DE LA ESTUDIANTE]</span>
+              <span class="label">FIN DEL ENSAYO ◦</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════
+           ENSAYOS DE MARCADOR DE POSICIÓN (PÁG. 17 A 24)
+           ══════════════════════════════════════════════ -->
+
+      <!-- PÁGINA 17 · ENSAYO 2 — página A -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <!-- REEMPLAZAR: nombre del autor o autora -->
+            <span class="label accent--rust">BRUNO SALAZAR</span>
+            <span class="label page-code">PÁG. 17-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon accent--rust" viewBox="0 0 48 48" aria-hidden="true">
+            <line x1="8" y1="36" x2="40" y2="12" />
+            <line x1="8" y1="12" x2="8" y2="36" />
+          </svg>
+
+          <!-- REEMPLAZAR: título del ensayo -->
+          <h2 class="essay-title">Ciudad y silencio</h2>
+
+          <div class="form-row form-row--compact">
+            <span class="label">SECCIÓN:</span>
+            <span class="form-row__value">Ensayo · Ciudad</span>
+          </div>
+          <hr class="rule rule--thin" />
+
+          <!-- REEMPLAZAR: cuerpo del ensayo -->
+          <div class="essay-body">
+            <p><strong>[Aquí va el desarrollo del ensayo del estudiante]</strong></p>
+            <p>Texto de relleno. La ciudad moderna se define por el ruido; sin embargo, sus silencios —un pasaje vacío al mediodía, una biblioteca, un parque a la hora del cierre— dicen tanto de ella como sus avenidas.</p>
+            <p>Caminar sin destino es una forma de lectura: la ciudad se deja leer como un texto interrumpido, lleno de tachaduras y márgenes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 18 · ENSAYO 2 — página B -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">CIUDAD Y SILENCIO · CONT.</span>
+            <span class="label page-code">PÁG. 18-A</span>
+          </header>
+          <hr class="rule" />
+
+          <!-- REEMPLAZAR: continuación del ensayo -->
+          <div class="essay-body">
+            <p>[Aquí va el desarrollo del ensayo del estudiante] Continuación del texto de relleno. Todo silencio urbano es provisional: dura lo que tarda en pasar el siguiente autobús. Quizá por eso lo valoramos, porque sabemos que es una pausa y no un estado.</p>
+            <p>El ensayo se detiene aquí, como quien se detiene en una esquina antes de cruzar.</p>
+          </div>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <div class="meta-row">
+              <span class="label">AUTOR: BRUNO SALAZAR</span>
+              <span class="label">FIN DEL ENSAYO ◦</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- PÁGINA 19 · ENSAYO 3 — página A -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <!-- REEMPLAZAR: nombre del autor o autora -->
+            <span class="label accent--olive">CARLA MENDOZA</span>
+            <span class="label page-code">PÁG. 19-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon accent--olive" viewBox="0 0 48 48" aria-hidden="true">
+            <polygon points="24,10 40,38 8,38" />
+          </svg>
+
+          <!-- REEMPLAZAR: título del ensayo -->
+          <h2 class="essay-title">El oficio de mirar</h2>
+
+          <div class="form-row form-row--compact">
+            <span class="label">SECCIÓN:</span>
+            <span class="form-row__value">Ensayo · Artes visuales</span>
+          </div>
+          <hr class="rule rule--thin" />
+
+          <!-- REEMPLAZAR: cuerpo del ensayo -->
+          <div class="essay-body">
+            <p><strong>[Aquí va el desarrollo del ensayo del estudiante]</strong></p>
+            <p>Texto de relleno. Mirar no es lo mismo que ver: mirar exige tiempo, distancia y una pregunta. La fotografía documental nos enseñó que el encuadre es siempre una decisión ética antes que estética.</p>
+            <p>Quien mira con atención descubre que lo ordinario está lleno de composiciones involuntarias.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 20 · ENSAYO 3 — página B -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">EL OFICIO DE MIRAR · CONT.</span>
+            <span class="label page-code">PÁG. 20-A</span>
+          </header>
+          <hr class="rule" />
+
+          <!-- REEMPLAZAR: continuación del ensayo -->
+          <div class="essay-body">
+            <p>[Aquí va el desarrollo del ensayo del estudiante] Continuación del texto de relleno. La mirada entrenada no busca lo espectacular sino lo significativo; distingue el gesto mínimo que resume una escena.</p>
+            <p>Mirar, en el fondo, es una forma de cuidado: atender a lo que existe antes de opinar sobre ello.</p>
+          </div>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <div class="meta-row">
+              <span class="label">AUTORA: CARLA MENDOZA</span>
+              <span class="label">FIN DEL ENSAYO ◦</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- PÁGINA 21 · ENSAYO 4 — página A -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <!-- REEMPLAZAR: nombre del autor o autora -->
+            <span class="label accent--teal">DIEGO PAREDES</span>
+            <span class="label page-code">PÁG. 21-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon accent--teal" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)" />
+          </svg>
+
+          <!-- REEMPLAZAR: título del ensayo -->
+          <h2 class="essay-title">Notas sobre lo cotidiano</h2>
+
+          <div class="form-row form-row--compact">
+            <span class="label">SECCIÓN:</span>
+            <span class="form-row__value">Ensayo · Sociología</span>
+          </div>
+          <hr class="rule rule--thin" />
+
+          <!-- REEMPLAZAR: cuerpo del ensayo -->
+          <div class="essay-body">
+            <p><strong>[Aquí va el desarrollo del ensayo del estudiante]</strong></p>
+            <p>Texto de relleno. Lo cotidiano es lo que no vemos de tanto verlo: la fila del comedor, el timbre del cambio de hora, la conversación repetida. El ensayo puede devolverle extrañeza a lo familiar.</p>
+            <p>Describir con precisión un día cualquiera es más difícil —y más revelador— que narrar un acontecimiento extraordinario.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 22 · ENSAYO 4 — página B -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">NOTAS SOBRE LO COTIDIANO · CONT.</span>
+            <span class="label page-code">PÁG. 22-A</span>
+          </header>
+          <hr class="rule" />
+
+          <!-- REEMPLAZAR: continuación del ensayo -->
+          <div class="essay-body">
+            <p>[Aquí va el desarrollo del ensayo del estudiante] Continuación del texto de relleno. La rutina no es enemiga del pensamiento: es su material de trabajo. De la repetición nace la variación, y de la variación, la idea.</p>
+            <p>Estas notas terminan donde empieza el día siguiente.</p>
+          </div>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <div class="meta-row">
+              <span class="label">AUTOR: DIEGO PAREDES</span>
+              <span class="label">FIN DEL ENSAYO ◦</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- PÁGINA 23 · ENSAYO 5 — página A -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <!-- REEMPLAZAR: nombre del autor o autora -->
+            <span class="label accent--rust">ELENA ROJAS</span>
+            <span class="label page-code">PÁG. 23-A</span>
+          </header>
+          <hr class="rule" />
+
+          <svg class="icon accent--rust" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="18" cy="24" r="10" />
+            <circle cx="30" cy="24" r="10" />
+          </svg>
+
+          <!-- REEMPLAZAR: título del ensayo -->
+          <h2 class="essay-title">Cartografías del cuerpo</h2>
+
+          <div class="form-row form-row--compact">
+            <span class="label">SECCIÓN:</span>
+            <span class="form-row__value">Ensayo · Filosofía</span>
+          </div>
+          <hr class="rule rule--thin" />
+
+          <!-- REEMPLAZAR: cuerpo del ensayo -->
+          <div class="essay-body">
+            <p><strong>[Aquí va el desarrollo del ensayo del estudiante]</strong></p>
+            <p>Texto de relleno. El cuerpo es el primer territorio que habitamos y el último que terminamos de conocer. Sus cicatrices funcionan como topónimos: nombran lugares de una historia personal.</p>
+            <p>Pensar el cuerpo es pensar sus fronteras: dónde termina lo propio y empieza lo común.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÁGINA 24 · ENSAYO 5 — página B -->
+      <div class="page">
+        <div class="page__inner">
+          <header class="page-head">
+            <span class="label">CARTOGRAFÍAS DEL CUERPO · CONT.</span>
+            <span class="label page-code">PÁG. 24-A</span>
+          </header>
+          <hr class="rule" />
+
+          <!-- REEMPLAZAR: continuación del ensayo -->
+          <div class="essay-body">
+            <p>[Aquí va el desarrollo del ensayo del estudiante] Continuación del texto de relleno. Todo mapa simplifica; también los del cuerpo. Pero incluso un mapa incompleto permite orientarse, y a veces orientarse es suficiente.</p>
+            <p>Aquí concluye este recorrido, a la espera del texto definitivo.</p>
+          </div>
+
+          <footer class="page-foot">
+            <hr class="rule rule--thin" />
+            <div class="meta-row">
+              <span class="label">AUTORA: ELENA ROJAS</span>
+              <span class="label">FIN DEL ENSAYO ◦</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────────────────────
+           PÁGINA 25 · COLOFÓN / NOTA EDITORIAL
+           ────────────────────────────────────────────── -->
+      <div class="page">
+        <div class="page__inner page__inner--center">
+          <span class="label">COLOFÓN</span>
+          <hr class="rule" />
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+            <line x1="24" y1="8" x2="24" y2="40" />
+            <line x1="8" y1="24" x2="40" y2="24" />
+          </svg>
+          <!-- REEMPLAZAR: nota editorial breve -->
+          <p class="colophon-text">
+            Esta edición fue compuesta con las familias tipográficas
+            Fraunces, Archivo y Lora, sobre un fondo de papel rosado
+            con grano fino. Los ensayos aquí reunidos son ejercicios
+            académicos de estudiantes universitarios.
+          </p>
+          <span class="label page-code">PÁG. 25-A</span>
+        </div>
+      </div>
+
+      <!-- ──────────────────────────────────────────────
+           PÁGINA 26 · CONTRAPORTADA  (tapa rígida)
+           ────────────────────────────────────────────── -->
+      <div class="page page--cover page--backcover" data-density="hard">
+        <div class="page__inner cover">
+          <div class="cover__top">
+            <div class="meta-row">
+              <span class="label">CRÉDITOS</span>
+              <span class="label">PÁG. 26-A</span>
+            </div>
+            <hr class="rule" />
+          </div>
+
+          <svg class="icon icon--cover" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="10" width="28" height="28" />
+            <circle cx="24" cy="24" r="8" />
+          </svg>
+
+          <!-- Créditos en formato formulario.
+               REEMPLAZAR: todos los valores de este bloque -->
+          <div class="cover__form">
+            <hr class="rule" />
+            <div class="form-row">
+              <span class="label">INSTITUCIÓN:</span>
+              <span class="form-row__value">Universidad Nacional — Facultad de Letras</span>
+            </div>
+            <hr class="rule rule--thin" />
+            <div class="form-row">
+              <span class="label">EDICIÓN Y CUIDADO:</span>
+              <span class="form-row__value">Equipo editorial del curso</span>
+            </div>
+            <hr class="rule rule--thin" />
+            <div class="form-row">
+              <span class="label">DOCENTE:</span>
+              <span class="form-row__value">[Nombre del docente]</span>
+            </div>
+            <hr class="rule rule--thin" />
+            <div class="form-row">
+              <span class="label">AÑO:</span>
+              <span class="form-row__value">2026</span>
+            </div>
+            <hr class="rule" />
+          </div>
+
+          <p class="backcover-note label">MARGEN · REVISTA DE ENSAYO UNIVERSITARIO · N° 03</p>
+        </div>
+      </div>
+
+    </div><!-- /#flipbook -->
+  </main>
+
+  <!-- ============================================================
+       BARRA DE CONTROLES
+       ============================================================ -->
+  <nav class="controls" aria-label="Navegación de la revista">
+    <button id="btnPrev" class="ctrl-btn" type="button" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24"><polyline points="15 4 7 12 15 20" /></svg>
+    </button>
+
+    <span id="pageIndicator" class="label page-indicator">PÁG. 01 / 26</span>
+
+    <button id="btnNext" class="ctrl-btn" type="button" aria-label="Página siguiente">
+      <svg viewBox="0 0 24 24"><polyline points="9 4 17 12 9 20" /></svg>
+    </button>
+
+    <span class="controls__divider" aria-hidden="true"></span>
+
+    <button id="btnThumbs" class="ctrl-btn" type="button" aria-label="Miniaturas" title="Miniaturas">
+      <svg viewBox="0 0 24 24">
+        <rect x="4" y="5" width="7" height="14" />
+        <rect x="14" y="5" width="7" height="14" />
+      </svg>
+    </button>
+
+    <button id="btnFullscreen" class="ctrl-btn" type="button" aria-label="Pantalla completa" title="Pantalla completa">
+      <svg viewBox="0 0 24 24">
+        <polyline points="4 9 4 4 9 4" />
+        <polyline points="15 4 20 4 20 9" />
+        <polyline points="20 15 20 20 15 20" />
+        <polyline points="9 20 4 20 4 15" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Bandeja de miniaturas (se llena desde script.js) -->
+  <div id="thumbTray" class="thumb-tray" hidden></div>
+
+  <!-- Librería StPageFlip vía CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
