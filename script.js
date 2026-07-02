@@ -38,8 +38,6 @@ pageFlip.loadFromHTML(document.querySelectorAll(".page"));
 const btnPrev = document.getElementById("btnPrev");
 const btnNext = document.getElementById("btnNext");
 const pageIndicator = document.getElementById("pageIndicator");
-const btnThumbs = document.getElementById("btnThumbs");
-const thumbTray = document.getElementById("thumbTray");
 const totalPages = pageFlip.getPageCount();
 
 btnPrev.addEventListener("click", () => pageFlip.flipPrev());
@@ -54,8 +52,6 @@ function updateIndicator() {
 
   btnPrev.disabled = current === 0;
   btnNext.disabled = current >= totalPages - 1;
-
-  updateThumbHighlight(current);
 }
 
 // El evento "flip" se dispara cada vez que cambia la página
@@ -82,54 +78,7 @@ document.querySelectorAll(".toc__item").forEach((item) => {
 });
 
 /* ------------------------------------------------------------
-   4. MINIATURAS DE NAVEGACIÓN
-   Se generan automáticamente a partir de las páginas del HTML:
-   número + primera etiqueta encontrada como rótulo.
-   ------------------------------------------------------------ */
-
-/** Construye la bandeja de miniaturas una sola vez. */
-function buildThumbnails() {
-  document.querySelectorAll("#flipbook .page").forEach((page, i) => {
-    // Rótulo: primer .label de la página (autor, sección, etc.)
-    const firstLabel = page.querySelector(".label");
-    const caption = firstLabel ? firstLabel.textContent.trim() : "Página";
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "thumb";
-    btn.dataset.page = i;
-    btn.innerHTML =
-      `<span class="thumb__num">${String(i + 1).padStart(2, "0")}</span>` +
-      `<span>${caption}</span>`;
-
-    btn.addEventListener("click", () => pageFlip.turnToPage(i));
-    thumbTray.appendChild(btn);
-  });
-}
-buildThumbnails();
-
-/** Resalta la miniatura de la página actual. */
-function updateThumbHighlight(currentIndex) {
-  thumbTray.querySelectorAll(".thumb").forEach((t) => {
-    t.classList.toggle("is-current", Number(t.dataset.page) === currentIndex);
-  });
-}
-
-/* Mostrar / ocultar la bandeja */
-btnThumbs.addEventListener("click", () => {
-  const visible = !thumbTray.hidden;
-  thumbTray.hidden = visible;
-  btnThumbs.classList.toggle("is-active", !visible);
-
-  // Desplaza la miniatura activa a la vista al abrir
-  if (!visible) {
-    const current = thumbTray.querySelector(".thumb.is-current");
-    if (current) current.scrollIntoView({ inline: "center", block: "nearest" });
-  }
-});
-
-/* ------------------------------------------------------------
-   5. PANTALLA COMPLETA
+   4. PANTALLA COMPLETA
    ------------------------------------------------------------ */
 
 const btnFullscreen = document.getElementById("btnFullscreen");
@@ -149,7 +98,7 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 /* ------------------------------------------------------------
-   6. AJUSTE AL CAMBIAR TAMAÑO DE VENTANA
+   5. AJUSTE AL CAMBIAR TAMAÑO DE VENTANA
    StPageFlip recalcula solo con size:"stretch"; este update()
    cubre giros de pantalla en móvil.
    ------------------------------------------------------------ */

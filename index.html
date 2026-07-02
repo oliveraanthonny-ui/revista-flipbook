@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- REEMPLAZAR: título de la pestaña del navegador -->
-  <title>MARGEN — Revista de Ensayo Universitario</title>
+  <title>TINTA UNIVERSITARIA — Revista de Ensayo</title>
 
   <!-- Tipografías (Google Fonts): Fraunces (títulos) · Archivo (etiquetas) · Lora (cuerpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Archivo:wght@500;600&family=Archivo+Black&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
 
@@ -25,11 +25,11 @@
     <div class="app-header__brand">
       <span class="label">REVISTA DIGITAL</span>
       <!-- REEMPLAZAR: nombre corto de la revista en la cabecera -->
-      <span class="app-header__name">MARGEN</span>
+      <span class="app-header__name">TINTA UNIVERSITARIA</span>
     </div>
     <div class="app-header__meta label">
-      <!-- REEMPLAZAR: edición y periodo en la cabecera -->
-      EDICIÓN N° 03 · 2026-I
+      <!-- REEMPLAZAR: institución, edición y periodo en la cabecera -->
+      UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO · EDICIÓN N° 03 · 2026-I
     </div>
   </header>
 
@@ -44,51 +44,53 @@
       <!-- ──────────────────────────────────────────────
            PÁGINA 01 · PORTADA  (data-density="hard" = tapa rígida)
            ────────────────────────────────────────────── -->
+      <!-- Portada tipo póster: título gigante que se funde con la foto -->
       <div class="page page--cover" data-density="hard">
-        <div class="page__inner cover">
-          <div class="cover__top">
-            <div class="meta-row">
-              <span class="label">REVISTA DE ENSAYO UNIVERSITARIO</span>
-              <span class="label">PÁG. 01-A</span>
-            </div>
-            <hr class="rule" />
-          </div>
+        <div class="page__inner cover cover--poster">
 
           <!-- REEMPLAZAR: título principal de la revista -->
-          <h1 class="cover__title">MAR<br />GEN</h1>
+          <h1 class="poster-title">TINTA</h1>
 
-          <!-- Ícono lineal de portada: círculo mínimo -->
-          <svg class="icon icon--cover" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="18" />
-            <line x1="6" y1="24" x2="42" y2="24" />
-          </svg>
-
-          <!-- ESPACIO RESERVADO PARA IMAGEN DE PORTADA (opcional)
-               REEMPLAZAR: descomentar y colocar la ruta de la imagen
-          <figure class="cover__image">
-            <img src="img/portada.jpg" alt="Imagen de portada" />
+          <!-- REEMPLAZAR: foto de portada (biblioteca) -->
+          <figure class="poster-photo">
+            <img
+              src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900&q=70&auto=format&fit=crop"
+              alt="Estantes de una biblioteca llenos de libros" />
           </figure>
-          -->
+
+          <div class="poster-sub label">U N I V E R S I T A R I A</div>
+
+          <!-- REEMPLAZAR: texto breve de presentación de la revista -->
+          <p class="poster-desc">
+            Revista de ensayo escrita por estudiantes: memoria, ciudad,
+            mirada y pensamiento crítico, impresos en papel rosado
+            con grano fino.
+          </p>
+
+          <div class="meta-row poster-row">
+            <span class="label accent--rust">ENSAYO · MEMORIA · CRÍTICA</span>
+            <span class="poster-num">03</span>
+          </div>
 
           <!-- Bloque de metadatos tipo formulario -->
           <div class="cover__form">
             <hr class="rule" />
-            <div class="form-row">
-              <span class="label">EDICIÓN N°:</span>
-              <!-- REEMPLAZAR: número de edición -->
-              <span class="form-row__value">03</span>
+            <div class="form-row form-row--compact">
+              <span class="label">INSTITUCIÓN:</span>
+              <!-- REEMPLAZAR: nombre de la institución -->
+              <span class="form-row__value">Universidad Autónoma Gabriel René Moreno</span>
             </div>
             <hr class="rule rule--thin" />
-            <div class="form-row">
+            <div class="form-row form-row--compact">
               <span class="label">CURSO:</span>
               <!-- REEMPLAZAR: nombre del curso -->
               <span class="form-row__value">Redacción y Argumentación</span>
             </div>
             <hr class="rule rule--thin" />
-            <div class="form-row">
-              <span class="label">FECHA DE PUBLICACIÓN:</span>
-              <!-- REEMPLAZAR: fecha de publicación -->
-              <span class="form-row__value">Julio de 2026</span>
+            <div class="form-row form-row--compact">
+              <span class="label">EDICIÓN N° / FECHA:</span>
+              <!-- REEMPLAZAR: número de edición y fecha -->
+              <span class="form-row__value">03 · Julio de 2026</span>
             </div>
             <hr class="rule" />
           </div>
@@ -145,9 +147,22 @@
             </li>
           </ol>
 
+          <!-- Dúo de fotos con pie tipo etiqueta.
+               REEMPLAZAR: fotos del índice si se desea -->
+          <div class="toc-photos">
+            <figure class="photo-vintage">
+              <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&q=70&auto=format&fit=crop" alt="Libros y cuaderno de apuntes abiertos" />
+              <figcaption class="label">LECTURA</figcaption>
+            </figure>
+            <figure class="photo-vintage">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=70&auto=format&fit=crop" alt="Mano de estudiante escribiendo sobre papel" />
+              <figcaption class="label">ESCRITURA</figcaption>
+            </figure>
+          </div>
+
           <footer class="page-foot">
             <hr class="rule rule--thin" />
-            <span class="label">MARGEN · EDICIÓN N° 03</span>
+            <span class="label">TINTA UNIVERSITARIA · EDICIÓN N° 03</span>
           </footer>
         </div>
       </div>
@@ -168,12 +183,17 @@
           </header>
           <hr class="rule" />
 
-          <svg class="icon accent--teal" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="16" />
-            <circle cx="24" cy="24" r="8" />
-          </svg>
+          <!-- REEMPLAZAR: foto de apertura del ensayo -->
+          <figure class="knot-photo photo-vintage">
+            <img
+              src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=70&auto=format&fit=crop"
+              alt="Pluma estilográfica escribiendo con tinta sobre papel" />
+          </figure>
 
-          <h2 class="essay-title essay-title--long">La memoria en tiempos de inteligencia artificial</h2>
+          <!-- Palabra gigante que se cruza con la foto (estilo editorial) -->
+          <h2 class="mega-word">MEMORIA</h2>
+
+          <p class="essay-title essay-title--long essay-title--over">La memoria en tiempos de inteligencia artificial</p>
           <p class="essay-subtitle">¿Para qué memorizar si todo está en ChatGPT?</p>
 
           <div class="form-row form-row--compact">
@@ -741,48 +761,45 @@
       <!-- ──────────────────────────────────────────────
            PÁGINA 26 · CONTRAPORTADA  (tapa rígida)
            ────────────────────────────────────────────── -->
+      <!-- Contraportada tipo póster de cine: campo teal, frase centrada,
+           caminante en la colina y créditos al pie -->
       <div class="page page--cover page--backcover" data-density="hard">
-        <div class="page__inner cover">
-          <div class="cover__top">
-            <div class="meta-row">
-              <span class="label">CRÉDITOS</span>
-              <span class="label">PÁG. 26-A</span>
-            </div>
-            <hr class="rule" />
+        <div class="page__inner backposter">
+
+          <div class="meta-row backposter__top">
+            <span class="label">TINTA UNIVERSITARIA</span>
+            <span class="label">PÁG. 26-A</span>
           </div>
 
-          <svg class="icon icon--cover" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="10" y="10" width="28" height="28" />
-            <circle cx="24" cy="24" r="8" />
+          <div class="backposter__mid">
+            <!-- REEMPLAZAR: frase de despedida de la contraportada -->
+            <p class="backposter__phrase">Nos leemos<br />pronto.</p>
+          </div>
+
+          <!-- Colina con caminante (guiño al cierre de la edición) -->
+          <svg class="backposter__hill" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path d="M0 90 L0 62 Q90 38 190 52 Q300 66 400 44 L400 90 Z" class="hill-fill" />
+            <!-- figura diminuta caminando -->
+            <g class="walker">
+              <circle cx="208" cy="34" r="3.2" />
+              <line x1="208" y1="37" x2="208" y2="47" />
+              <line x1="208" y1="47" x2="204" y2="55" />
+              <line x1="208" y1="47" x2="212" y2="55" />
+              <line x1="208" y1="41" x2="203" y2="45" />
+              <line x1="208" y1="41" x2="213" y2="44" />
+            </g>
           </svg>
 
-          <!-- Créditos en formato formulario.
+          <!-- Créditos tipo póster.
                REEMPLAZAR: todos los valores de este bloque -->
-          <div class="cover__form">
-            <hr class="rule" />
-            <div class="form-row">
-              <span class="label">INSTITUCIÓN:</span>
-              <span class="form-row__value">Universidad Nacional — Facultad de Letras</span>
-            </div>
-            <hr class="rule rule--thin" />
-            <div class="form-row">
-              <span class="label">EDICIÓN Y CUIDADO:</span>
-              <span class="form-row__value">Equipo editorial del curso</span>
-            </div>
-            <hr class="rule rule--thin" />
-            <div class="form-row">
-              <span class="label">DOCENTE:</span>
-              <span class="form-row__value">[Nombre del docente]</span>
-            </div>
-            <hr class="rule rule--thin" />
-            <div class="form-row">
-              <span class="label">AÑO:</span>
-              <span class="form-row__value">2026</span>
-            </div>
-            <hr class="rule" />
+          <div class="backposter__credits">
+            <p><strong>Institución</strong> Universidad Autónoma Gabriel René Moreno</p>
+            <p><strong>Docente</strong> [Nombre del docente] &nbsp;·&nbsp; <strong>Edición y cuidado</strong> Equipo editorial del curso</p>
+            <p><strong>Curso</strong> Redacción y Argumentación &nbsp;·&nbsp; <strong>Año</strong> 2026</p>
           </div>
 
-          <p class="backcover-note label">MARGEN · REVISTA DE ENSAYO UNIVERSITARIO · N° 03</p>
+          <!-- REEMPLAZAR: crédito de creación -->
+          <p class="backposter__made">creado por Anthonny Olivera</p>
         </div>
       </div>
 
@@ -792,38 +809,35 @@
   <!-- ============================================================
        BARRA DE CONTROLES
        ============================================================ -->
-  <nav class="controls" aria-label="Navegación de la revista">
-    <button id="btnPrev" class="ctrl-btn" type="button" aria-label="Página anterior">
-      <svg viewBox="0 0 24 24"><polyline points="15 4 7 12 15 20" /></svg>
-    </button>
+  <footer class="controls" aria-label="Navegación de la revista">
+    <span class="controls__brand label">TINTA UNIVERSITARIA · N° 03</span>
 
-    <span id="pageIndicator" class="label page-indicator">PÁG. 01 / 26</span>
+    <div class="controls__center">
+      <button id="btnPrev" class="ctrl-btn" type="button" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24"><polyline points="15 4 7 12 15 20" /></svg>
+      </button>
 
-    <button id="btnNext" class="ctrl-btn" type="button" aria-label="Página siguiente">
-      <svg viewBox="0 0 24 24"><polyline points="9 4 17 12 9 20" /></svg>
-    </button>
+      <span id="pageIndicator" class="label page-indicator">PÁG. 01 / 26</span>
 
-    <span class="controls__divider" aria-hidden="true"></span>
+      <button id="btnNext" class="ctrl-btn" type="button" aria-label="Página siguiente">
+        <svg viewBox="0 0 24 24"><polyline points="9 4 17 12 9 20" /></svg>
+      </button>
 
-    <button id="btnThumbs" class="ctrl-btn" type="button" aria-label="Miniaturas" title="Miniaturas">
-      <svg viewBox="0 0 24 24">
-        <rect x="4" y="5" width="7" height="14" />
-        <rect x="14" y="5" width="7" height="14" />
-      </svg>
-    </button>
+      <span class="controls__divider" aria-hidden="true"></span>
 
-    <button id="btnFullscreen" class="ctrl-btn" type="button" aria-label="Pantalla completa" title="Pantalla completa">
-      <svg viewBox="0 0 24 24">
-        <polyline points="4 9 4 4 9 4" />
-        <polyline points="15 4 20 4 20 9" />
-        <polyline points="20 15 20 20 15 20" />
-        <polyline points="9 20 4 20 4 15" />
-      </svg>
-    </button>
-  </nav>
+      <button id="btnFullscreen" class="ctrl-btn" type="button" aria-label="Pantalla completa" title="Pantalla completa">
+        <svg viewBox="0 0 24 24">
+          <polyline points="4 9 4 4 9 4" />
+          <polyline points="15 4 20 4 20 9" />
+          <polyline points="20 15 20 20 15 20" />
+          <polyline points="9 20 4 20 4 15" />
+        </svg>
+      </button>
+    </div>
 
-  <!-- Bandeja de miniaturas (se llena desde script.js) -->
-  <div id="thumbTray" class="thumb-tray" hidden></div>
+    <!-- REEMPLAZAR: crédito del pie de página -->
+    <span class="controls__credit label">CREADO POR ANTHONNY OLIVERA</span>
+  </footer>
 
   <!-- Librería StPageFlip vía CDN -->
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
